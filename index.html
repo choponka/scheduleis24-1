@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Расписание ИС-24-1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap">
+<style>
+:root{--bg:#eef1f8;--card:#fff;--ink:#16213a;--muted:#6b7590;--line:#e3e8f3;--accent:#3f5efb;--accent-soft:#eaeeff;
+--hero-a:#1d2b64;--hero-b:#3f5efb;--lec:#e4ebff;--lec-t:#2a47c9;--pr:#dff5e8;--pr-t:#1c7a47;--wk:#fff1d6;--wk-t:#9a5b00;--shadow:0 6px 20px rgba(29,43,100,.08);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1424;--card:#182036;--ink:#e9edfa;--muted:#99a4c2;--line:#27304c;--accent:#7f95ff;--accent-soft:#222c52;
+--hero-a:#141c3d;--hero-b:#2e43c9;--lec:#222d5c;--lec-t:#9fb2ff;--pr:#1a3a2b;--pr-t:#6fd69b;--wk:#3d2f14;--wk-t:#f0b45a;--shadow:0 6px 20px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1424;--card:#182036;--ink:#e9edfa;--muted:#99a4c2;--line:#27304c;--accent:#7f95ff;--accent-soft:#222c52;
+--hero-a:#141c3d;--hero-b:#2e43c9;--lec:#222d5c;--lec-t:#9fb2ff;--pr:#1a3a2b;--pr-t:#6fd69b;--wk:#3d2f14;--wk-t:#f0b45a;--shadow:0 6px 20px rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Onest,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.4}
+main{max-width:980px;margin:0 auto;padding:16px 14px 36px}
+.hero{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;padding:26px 26px 24px;border-radius:20px;color:#fff;background:linear-gradient(135deg,var(--hero-a),var(--hero-b));box-shadow:var(--shadow)}
+.hero p{margin:0;font-size:15px;opacity:.8}
+.hero h1{margin:2px 0 0;font-size:clamp(38px,8vw,60px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);font-size:14px;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin-top:16px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+.day.today{border:2px solid var(--accent);padding:13px}
+.day h2{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:18px;font-weight:700}
+.day h2 span{color:var(--muted);font-size:14px;font-weight:400}
+.day h2 em{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--accent);padding:3px 10px;border-radius:999px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lesson{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--bg)}
+.lesson.now{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent)}
+.time b{display:block;font-size:17px;font-weight:700;line-height:1.1}
+.time span{font-size:13px;color:var(--muted)}
+.subj{margin:0;font-weight:500;font-size:15px}
+.meta{margin:5px 0 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.badge{padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700}
+.lec{background:var(--lec);color:var(--lec-t)}
+.pr{background:var(--pr);color:var(--pr-t)}
+.wk{background:var(--wk);color:var(--wk-t)}
+.room{padding:6px 11px;border-radius:9px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:700;white-space:nowrap}
+.none{margin:0;padding:14px;border-radius:12px;background:var(--bg);color:var(--muted);font-size:14px;text-align:center}
+.live{display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:var(--accent);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.live{animation:none}}
+.note{margin:16px 4px 0;color:var(--muted);font-size:13px}
+@media (max-width:480px){.hero{padding:20px}.lesson{grid-template-columns:54px 1fr}.room{grid-column:2;justify-self:start}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<div>
+<p>Расписание группы</p>
+<h1>ИС-24-1</h1>
+</div>
+<div class="chips">
+<span class="chip" id="chipWeek"></span>
+<span class="chip" id="chipParity"></span>
+<span class="chip" id="chipDate"></span>
+</div>
+</header>
+<div class="grid" id="grid"></div>
+<p class="note" id="note"></p>
+</main>
+<script>
+const SEMESTER_START = new Date(2026, 7, 31);
+const TIMES = [["09:00", "10:40"], ["10:50", "12:30"], ["13:00", "14:40"], ["15:00", "16:40"]];
+const LEC = "Лекция";
+const PR = "Практика";
+
+const DAYS = [
+  ["Понедельник", [
+    [1, "Моделирование и анализ программного обеспечения", PR, "Поляков Д.А.", "1417"],
+    [2, "Компьютерные сети", PR, "Поляков Д.А.", "1417"]
+  ]],
+  ["Вторник", [
+    [2, "Тестирование информационных систем", LEC, "Павлов Д.В.", "3320"],
+    [3, "Физическая культура", PR, "Иванов С.С.", "Спортзал"],
+    [4, "Тестирование информационных систем", PR, "Павлов Д.В.", "1402"]
+  ]],
+  ["Среда", [
+    [1, "Управление проектами", PR, "Комарова О.А.", "3311"],
+    [2, "Управление проектами", LEC, "Комарова О.А.", "3311"]
+  ]],
+  ["Четверг", [
+    [1, "Теория вероятностей и математическая статистика", PR, "Федюков А.Ю.", "3508"],
+    [2, "Теория вероятностей и математическая статистика", LEC, "Федюков А.Ю.", "3506"],
+    [3, "Иностранный язык в профессиональной деятельности", PR, "Фетисов Л.С.", "3509", true],
+    [4, "Физическая культура", PR, "Иванов С.С.", "Спортзал", true]
+  ]],
+  ["Пятница", [
+    [1, "Компьютерные сети", LEC, "Поляков Д.А.", "3320"],
+    [2, "Проектирование и дизайн информационных систем", PR, "Овчаренко К.Ф.", "3323"],
+    [3, "Моделирование и анализ программного обеспечения", LEC, "Поляков Д.А.", "3312"],
+    [4, "Иностранный язык в профессиональной деятельности", PR, "Фетисов Л.С.", "3509"]
+  ]],
+  ["Суббота", [
+    [1, "Проектирование и дизайн информационных систем", LEC, "Овчаренко К.Ф.", "3320"],
+    [2, "Разработка кода информационных систем", LEC, "Поляков Д.А.", "3317"],
+    [3, "Разработка кода информационных систем", PR, "Поляков Д.А.", "1409"]
+  ]]
+];
+
+const DAY_MS = 86400000;
+const fmt = d => d.toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
+
+function mondayOf(date) {
+  const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  return d;
+}
+
+function toMin(t) {
+  const [h, m] = t.split(":").map(Number);
+  return h * 60 + m;
+}
+
+function render() {
+  const now = new Date();
+  const monday = mondayOf(now);
+  const week = Math.round((monday - mondayOf(SEMESTER_START)) / DAY_MS / 7) + 1;
+  const even = week % 2 === 0;
+  const todayIdx = (now.getDay() + 6) % 7;
+  const minutes = now.getHours() * 60 + now.getMinutes();
+
+  document.getElementById("chipWeek").textContent = "Неделя " + week;
+  document.getElementById("chipParity").textContent = even ? "Чётная (2 нед.)" : "Нечётная (1 нед.)";
+  document.getElementById("chipDate").textContent = "Сегодня " + fmt(now);
+
+  let html = "";
+  DAYS.forEach(([name, lessons], i) => {
+    const date = new Date(monday.getTime() + i * DAY_MS);
+    const isToday = i === todayIdx;
+    const shown = lessons.filter(l => !l[5] || even);
+    html += "<section class='day" + (isToday ? " today" : "") + "'><h2>" + name + "<span>" + fmt(date) + "</span>" + (isToday ? "<em>Сегодня</em>" : "") + "</h2>";
+    if (!shown.length) {
+      html += "<p class='none'>Занятий нет</p>";
+    } else {
+      html += "<ul>";
+      shown.forEach(([pair, subject, type, teacher, room, evenOnly]) => {
+        const t = TIMES[pair - 1];
+        const active = isToday && minutes >= toMin(t[0]) && minutes < toMin(t[1]);
+        html += "<li class='lesson" + (active ? " now" : "") + "'>" +
+          "<div class='time'><b>" + t[0] + "</b><span>" + t[1] + "</span></div>" +
+          "<div><p class='subj'>" + (active ? "<i class='live'></i>" : "") + subject + "</p>" +
+          "<p class='meta'><span class='badge " + (type === LEC ? "lec" : "pr") + "'>" + type + "</span>" +
+          (evenOnly ? "<span class='badge wk'>2 нед.</span>" : "") + teacher + "</p></div>" +
+          "<div class='room'>" + room + "</div></li>";
+      });
+      html += "</ul>";
+    }
+    html += "</section>";
+  });
+
+  document.getElementById("grid").innerHTML = html;
+  document.getElementById("note").textContent =
+    "Занятия с пометкой «2 нед.» проходят только на чётных неделях. Расписание обновляется автоматически.";
+}
+
+render();
+setInterval(render, 30000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
+</script>
+</body>
+</html>
